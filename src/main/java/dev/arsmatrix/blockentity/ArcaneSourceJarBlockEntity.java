@@ -128,6 +128,9 @@ public final class ArcaneSourceJarBlockEntity extends BlockEntity
         if (level != null && !level.isClientSide) SourceManager.INSTANCE.addInterface(level, provider);
     }
 
+    /** Standard Ars Source capability used by native relay wand binding and transfers. */
+    public SourceStorage getSourceStorage() { return storage; }
+
     @Override public int getTransferRate() { return TOTAL_PULL_PER_SECOND; }
     @Override public boolean canAcceptSource() { return getSource() < CAPACITY; }
     @Override public boolean canProvideSource() { return getSource() > 0; }

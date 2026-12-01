@@ -21,7 +21,7 @@
       "item": "ars_nouveau:sourcestone"
     },
     {
-      "item": "minecraft:lapis_block"
+      "tag": "c:storage_blocks/lapis"
     },
     {
       "item": "minecraft:amethyst_block"

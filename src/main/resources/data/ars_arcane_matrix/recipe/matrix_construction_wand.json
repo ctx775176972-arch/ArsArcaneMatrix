@@ -8,7 +8,7 @@
   ],
   "key": {
     "G": { "item": "ars_nouveau:source_gem" },
-    "S": { "item": "minecraft:stick" }
+    "S": { "tag": "c:rods/wooden" }
   },
   "result": { "id": "ars_arcane_matrix:matrix_construction_wand", "count": 1 }
 }

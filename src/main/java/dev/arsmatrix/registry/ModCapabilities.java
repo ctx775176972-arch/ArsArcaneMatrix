@@ -45,6 +45,11 @@ public final class ModCapabilities {
         );
         event.registerBlockEntity(
                 CapabilityRegistry.SOURCE_CAPABILITY,
+                ModBlockEntities.ARCANE_SOURCE_JAR.get(),
+                (blockEntity, direction) -> blockEntity.getSourceStorage()
+        );
+        event.registerBlockEntity(
+                CapabilityRegistry.SOURCE_CAPABILITY,
                 ModBlockEntities.SUPER_SOURCE_JAR_CORE.get(),
                 (blockEntity, direction) -> blockEntity.getSourceStorage()
         );

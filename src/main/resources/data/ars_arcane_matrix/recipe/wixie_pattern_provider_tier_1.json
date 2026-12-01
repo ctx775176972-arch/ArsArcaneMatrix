@@ -2,7 +2,7 @@
   "type": "ars_arcane_matrix:arcane_machine_upgrade",
   "keepNbtOfReagent": false,
   "pedestalItems": [
-    { "item": "minecraft:gold_block" },
+    { "tag": "c:storage_blocks/gold" },
     { "item": "ars_nouveau:manipulation_essence" },
     { "item": "ars_arcane_matrix:enchanted_crystal" },
     { "item": "ars_arcane_matrix:sourcebound_copper_alloy" }

@@ -65,8 +65,6 @@ public final class ModRecipeTypes {
     }
 
     private static void commonSetup(FMLCommonSetupEvent event) {
-        event.enqueueWork(() -> com.hollingsworth.arsnouveau.api.registry.SpellCasterRegistry.register(
-                ModItems.ENCHANTERS_POCKET_WATCH.get(), ModItems.ENCHANTERS_POCKET_WATCH.get()));
         event.enqueueWork(() -> ArsNouveauAPI.getInstance().getEnchantingRecipeTypes()
                 .add(ARCANE_MACHINE_UPGRADE_TYPE.get()));
     }

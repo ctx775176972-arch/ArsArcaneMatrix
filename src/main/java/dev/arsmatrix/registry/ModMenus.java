@@ -24,9 +24,6 @@ public final class ModMenus {
 
     public static final DeferredRegister<MenuType<?>> MENUS =
             DeferredRegister.create(Registries.MENU, ArsArcaneMatrix.MOD_ID);
-    public static final DeferredHolder<MenuType<?>, MenuType<dev.arsmatrix.menu.EnchantersPocketWatchMenu>>
-            ENCHANTERS_POCKET_WATCH = MENUS.register("enchanters_pocket_watch",
-                    () -> IMenuTypeExtension.create(dev.arsmatrix.menu.EnchantersPocketWatchMenu::new));
 
     public static final DeferredHolder<MenuType<?>, MenuType<WixieOrderTerminalMenu>> WIXIE_ORDER_TERMINAL =
             MENUS.register("wixie_order_terminal",

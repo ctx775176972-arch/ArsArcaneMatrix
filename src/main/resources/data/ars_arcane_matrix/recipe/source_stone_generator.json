@@ -14,7 +14,7 @@
       "item": "minecraft:water_bucket"
     },
     "G": {
-      "item": "minecraft:glass"
+      "tag": "c:glass_blocks/cheap"
     },
     "L": {
       "item": "minecraft:lava_bucket"
