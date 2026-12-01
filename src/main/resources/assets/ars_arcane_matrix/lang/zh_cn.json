@@ -74,11 +74,7 @@
   "generator.ars_arcane_matrix.skyblock": "奥术矩阵空岛",
   "config.ars_arcane_matrix.enableSkyblock": "启用空岛开局与配方",
   "config.ars_arcane_matrix.enableSkyblock.tooltip": "无需重启游戏。单人世界内保存后自动重新加载配方；主菜单修改后进入世界生效。不会改变已有世界地形。",
-  "item.ars_arcane_matrix.enchanters_pocket_watch": "巫师怀表",
-  "item.ars_arcane_matrix.enchanters_pocket_watch.help": "与巫师之镜一样在抄写台注入法术；右键设置，佩戴后定时施法。",
-  "item.ars_arcane_matrix.enchanters_pocket_watch.error": "怀表因法术异常已暂停，请查看日志。",
-  "documentation.ars_arcane_matrix.enchanters_pocket_watch.summary": "巫师怀表是一件可写入自身法术的饰品，装备后会按照设定间隔自动施法。",
-  "documentation.ars_arcane_matrix.enchanters_pocket_watch.operation": "与巫师之镜一样，在抄写台写入不含施法形态的法术，怀表会自动补上“自身”。右击怀表可设置5至3600秒的施法间隔并暂停或启用。只有装备在饰品栏时才会工作，每次施法正常消耗玩家魔力；施法失败不会排队补发。",
+  "item.ars_arcane_matrix.enchanters_pocket_watch": "巫师怀表（已停用）",
   "gui.ars_arcane_matrix.watch.seconds": "间隔（秒，5–3600）",
   "gui.ars_arcane_matrix.watch.apply": "应用间隔",
   "gui.ars_arcane_matrix.watch.enabled": "自动施法：开启",
@@ -701,7 +697,7 @@
   ,"tooltip.ars_arcane_matrix.matrix_source_reservoir.formed": "结构：完整，可存储一亿魔源"
   ,"tooltip.ars_arcane_matrix.matrix_source_reservoir.incomplete": "结构：未完成，不能输入或输出魔源"
   ,"tooltip.ars_arcane_matrix.integrated_source_relay.rate": "最大网络吞吐：%s 魔源/秒"
-  ,"tooltip.ars_arcane_matrix.integrated_source_relay.on_demand": "按需访问已绑定的魔源网络"
+  ,"tooltip.ars_arcane_matrix.integrated_source_relay.on_demand": "按需访问已绑定的魔源网络；用支配之杖绑定外部设备可主动供源（每秒最多20000）"
   ,"jade.ars_arcane_matrix.source_network.storage": "魔源缓存：%s / %s"
   ,"jade.ars_arcane_matrix.source_network.gateway": "魔源网络：%s 个罐 · %s 个中继器 · %s / %s"
   ,"documentation.ars_arcane_matrix.source_network": "矩阵魔源罐核心位于7×7×7空心结构底层任意外边的中心。顶层与底层铺满奥术结构框架，五层侧壁使用遮光玻璃；内部可以放置矩阵或其他方块。结构完整后可保存一亿魔源，并主动汇聚24格内魔源通道与矩阵核心的产出：每个生产者最多抽取20000魔源，全部生产者合计每秒最多1000000魔源。矩阵核心也可以直接向罐体输送魔源。它不会抽取其他储罐或工作机器。集成型中继器负责向设备供给；跨维度连接需要高级存储讲台，远程区块必须保持加载。"
@@ -782,7 +778,7 @@
   ,"documentation.ars_arcane_matrix.source_network.nodes.title": "节点职责"
   ,"documentation.ars_arcane_matrix.source_network.nodes.text": "奥术魔源罐是矿井前的一百万容量缓冲，主动汇聚12格内魔源通道的产出并直接供设备抽取。矩阵魔源罐是矿物处理线后的大型升级，结构不完整时不会输入或输出。集成型中继器从绑定网络取源并供应周围设备；高级存储讲台负责跨维度中转；维度锚负责保持远程区块加载。"
   ,"documentation.ars_arcane_matrix.integrated_source_relay.summary": "集成型魔源中继器是大型魔源网络面向机器的输出端。它可从绑定的矩阵核心、奥术魔源罐、完整的矩阵魔源罐或高级存储讲台提取魔源，并作为新生魔艺兼容的魔源提供者供附近设备抽取。前期可使用四个魔源中转器与魔源宝石块制作；完成奥术粉碎者后也可使用四个富集矿物结晶替代。"
-  ,"documentation.ars_arcane_matrix.integrated_source_relay.operation": "手持支配之杖依次点击集成型魔源中继器与供源节点，顺序可以互换；潜行右击可清除连接。中继器直接取用绑定网络的魔源，不需要先充满自身。跨维度传输需要高级存储讲台，远程区块必须保持加载。"
+  ,"documentation.ars_arcane_matrix.integrated_source_relay.operation": "用支配之杖连接中继器与供源节点，顺序不限。再连接外部魔源设备即可主动供源，每刻最多1000魔源；已有供源连接不变。潜行右击清除连接。外部目标须在同维度；跨维度供源需高级存储讲台与加载区块。"
   ,"documentation.ars_arcane_matrix.troubleshooting.title": "常见问题"
   ,"documentation.ars_arcane_matrix.troubleshooting.overview": "设备不工作时依次检查：结构是否完整、是否收到红石信号、魔源是否足够、输入输出是否正确绑定、输出容器是否有空间、当前物品是否属于支持配方。空手查看结构投影，查看玉的信息，并在JEI中确认配方和运行模式。"
   ,"documentation.ars_arcane_matrix.troubleshooting.links.title": "绑定与容器"

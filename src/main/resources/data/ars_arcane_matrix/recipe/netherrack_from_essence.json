@@ -3,7 +3,7 @@
   "category": "building",
   "pattern": ["CCC", "CFC", "CCC"],
   "key": {
-    "C": { "item": "minecraft:cobblestone" },
+    "C": { "tag": "c:cobblestones/normal" },
     "F": { "item": "ars_nouveau:fire_essence" }
   },
   "result": { "id": "minecraft:netherrack", "count": 8 }

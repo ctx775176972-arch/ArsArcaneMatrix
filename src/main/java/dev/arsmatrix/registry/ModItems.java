@@ -29,8 +29,9 @@ public final class ModItems {
 
     public static final DeferredRegister.Items ITEMS =
             DeferredRegister.createItems(ArsArcaneMatrix.MOD_ID);
-    public static final DeferredItem<dev.arsmatrix.item.EnchantersPocketWatchItem> ENCHANTERS_POCKET_WATCH =
-            ITEMS.register("enchanters_pocket_watch", dev.arsmatrix.item.EnchantersPocketWatchItem::new);
+    // Inert legacy item ID only: preserve existing saves without retaining the watch feature.
+    public static final DeferredItem<Item> ENCHANTERS_POCKET_WATCH =
+            ITEMS.register("enchanters_pocket_watch", () -> new Item(new Item.Properties().stacksTo(1)));
 
     public static final DeferredItem<BlockItem> MATRIX_CORE =
             ITEMS.registerSimpleBlockItem("matrix_core", ModBlocks.MATRIX_CORE, new Item.Properties());

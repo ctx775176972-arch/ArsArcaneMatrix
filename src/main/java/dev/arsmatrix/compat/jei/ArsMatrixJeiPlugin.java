@@ -51,6 +51,13 @@ public final class ArsMatrixJeiPlugin implements IModPlugin {
     }
 
     @Override
+    public void onRuntimeAvailable(mezz.jei.api.runtime.IJeiRuntime runtime) {
+        runtime.getIngredientManager().removeIngredientsAtRuntime(
+                mezz.jei.api.constants.VanillaTypes.ITEM_STACK,
+                List.of(ModItems.ENCHANTERS_POCKET_WATCH.get().getDefaultInstance()));
+    }
+
+    @Override
     public void registerCategories(IRecipeCategoryRegistration registration) {
         registration.addRecipeCategories(new ArcaneMineJeiCategory(
                 registration.getJeiHelpers().getGuiHelper()

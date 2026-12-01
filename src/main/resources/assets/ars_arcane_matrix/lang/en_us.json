@@ -74,11 +74,7 @@
   "generator.ars_arcane_matrix.skyblock": "Arcane Matrix Skyblock",
   "config.ars_arcane_matrix.enableSkyblock": "Enable skyblock starters and recipes",
   "config.ars_arcane_matrix.enableSkyblock.tooltip": "No game restart required. Saving in singleplayer reloads recipes; menu changes apply when entering a world. Existing terrain is unchanged.",
-  "item.ars_arcane_matrix.enchanters_pocket_watch": "Enchanter's Pocket Watch",
-  "item.ars_arcane_matrix.enchanters_pocket_watch.help": "Scribe like an Enchanter's Mirror. Right-click to configure; casts periodically while equipped.",
-  "item.ars_arcane_matrix.enchanters_pocket_watch.error": "Pocket watch paused after a spell error. See the log.",
-  "documentation.ars_arcane_matrix.enchanters_pocket_watch.summary": "The Enchanter's Pocket Watch is a curio that stores a Self spell and casts it automatically at the configured interval while equipped.",
-  "documentation.ars_arcane_matrix.enchanters_pocket_watch.operation": "Scribe a spell without a cast form at a Scribe's Table, as with an Enchanter's Mirror; the watch inserts Self automatically. Right-click it to choose an interval from 5 to 3,600 seconds or pause it. It works only in a curio slot, spends the player's normal spell mana, and does not queue failed casts.",
+  "item.ars_arcane_matrix.enchanters_pocket_watch": "Enchanter's Pocket Watch (Retired)",
   "gui.ars_arcane_matrix.watch.seconds": "Interval (seconds, 5–3600)",
   "gui.ars_arcane_matrix.watch.apply": "Apply",
   "gui.ars_arcane_matrix.watch.enabled": "Auto-cast: ON",
@@ -701,7 +697,7 @@
   ,"tooltip.ars_arcane_matrix.matrix_source_reservoir.formed": "Structure: Complete; stores 100,000,000 Source"
   ,"tooltip.ars_arcane_matrix.matrix_source_reservoir.incomplete": "Structure: Incomplete; Source input and output are disabled"
   ,"tooltip.ars_arcane_matrix.integrated_source_relay.rate": "Maximum network throughput: %s Source/s"
-  ,"tooltip.ars_arcane_matrix.integrated_source_relay.on_demand": "On-demand access to the linked Source network"
+  ,"tooltip.ars_arcane_matrix.integrated_source_relay.on_demand": "On-demand network access; bind an external device with the Dominion Wand to push up to 20,000 Source/s"
   ,"jade.ars_arcane_matrix.source_network.storage": "Source buffer: %s / %s"
   ,"jade.ars_arcane_matrix.source_network.gateway": "Source network: %s jars · %s relays · %s / %s"
   ,"documentation.ars_arcane_matrix.source_network": "Place the Matrix Source Reservoir Core at the midpoint of any lower outer edge of a hollow 7×7×7 structure. Fill the top and bottom with Arcane Structural Frames and the five middle walls with Tinted Glass; the interior may contain a Matrix or other blocks. Once formed, it stores 100,000,000 Source and gathers from producers within 24 blocks: up to 20,000 from each and 1,000,000 total per second. Matrix Cores may also push Source directly into it. It does not drain machines or other jars. Integrated Source Relays supply devices; cross-dimensional links require an Advanced Storage Lectern and loaded remote chunks."
@@ -782,7 +778,7 @@
   ,"documentation.ars_arcane_matrix.source_network.nodes.title": "Node Responsibilities"
   ,"documentation.ars_arcane_matrix.source_network.nodes.text": "The Arcane Source Jar is a pre-Mine 1,000,000-Source buffer that actively gathers nearby Sourcelink output and directly supplies machines. The Matrix Source Reservoir is its post-processing multiblock upgrade and does nothing while incomplete. Integrated Source Relays supply linked devices, Advanced Storage Lecterns bridge dimensions, and Dimensional Anchors keep remote chunks loaded."
   ,"documentation.ars_arcane_matrix.integrated_source_relay.summary": "The Integrated Source Relay is the machine-facing output of a large Source network. It draws from a bound Matrix Core, Arcane Source Jar, completed Matrix Source Reservoir, or Advanced Storage Lectern and exposes that Source through an Ars Nouveau-compatible provider for nearby machines. Its early recipe uses four ordinary relays and a Source Gem Block; after unlocking the Crusher, four Enriched Mineral Crystals provide an alternative recipe."
-  ,"documentation.ars_arcane_matrix.integrated_source_relay.operation": "Click the Integrated Source Relay and its Source node with the Dominion Wand in either order to bind them. Sneak-right-click to clear the link. The relay draws directly from its network without filling a local buffer. Cross-dimensional use requires an Advanced Storage Lectern and loaded remote chunks."
+  ,"documentation.ars_arcane_matrix.integrated_source_relay.operation": "Bind a Source node with the Dominion Wand in either order. Then bind an external Source device to push up to 1,000 Source/tick without replacing the supply link. Sneak-right-click clears links. Output targets must be in the same dimension; remote supply requires a Lectern and loaded chunks."
   ,"documentation.ars_arcane_matrix.troubleshooting.title": "Troubleshooting"
   ,"documentation.ars_arcane_matrix.troubleshooting.overview": "When a machine does not work, check structure completion, redstone power, available Source, input/output links, output capacity, and whether the item has a supported recipe. Inspect projections with an empty hand, read Jade status, and confirm recipes and modes in JEI."
   ,"documentation.ars_arcane_matrix.troubleshooting.links.title": "Links and Containers"

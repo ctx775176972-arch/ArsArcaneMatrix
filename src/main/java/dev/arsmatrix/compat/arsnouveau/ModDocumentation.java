@@ -37,18 +37,6 @@ public final class ModDocumentation {
         DocCategory misc = sub(root, "tools_misc", ModItems.ARCANE_AMPLIFIER.get(), 70);
         DocumentationRegistry.registerMainCategory(root);
 
-        Item pocketWatch = ModItems.ENCHANTERS_POCKET_WATCH.get();
-        DocEntryBuilder pocketWatchBuilder = new DocEntryBuilder(
-                ArsArcaneMatrix.MOD_ID, DocumentationRegistry.ITEMS, pocketWatch)
-                .withSortNum(100)
-                .withIntroPageNoIncrement(
-                        Component.translatable("documentation.ars_arcane_matrix.enchanters_pocket_watch.summary"),
-                        Component.translatable("item.ars_arcane_matrix.enchanters_pocket_watch"),
-                        pocketWatch.getDefaultInstance())
-                .withTextPage(Component.translatable(
-                        "documentation.ars_arcane_matrix.enchanters_pocket_watch.operation"))
-                .addConnectedSearch(pocketWatch);
-        DocumentationRegistry.registerEntry(DocumentationRegistry.ITEMS, pocketWatchBuilder.build());
 
         DocEntryBuilder roadmap = new DocEntryBuilder(
                 ArsArcaneMatrix.MOD_ID, gettingStarted, ModItems.MATRIX_CONSTRUCTION_WAND.get())
