@@ -112,9 +112,10 @@ public final class ArcaneProcessorCoreBlockEntity extends BlockEntity implements
         if (oreInputs.isEmpty()) { progressTicks = 0; setState(OperatingState.NO_ORE); return; }
         ArcanePedestalTile toolPedestal = toolPedestal();
         ItemStack tool = toolPedestal == null ? ItemStack.EMPTY : toolPedestal.getStack();
-        if (!isUsableTool(serverLevel, tool, oreInputs.first())) {
+        OperatingState toolFailure = toolFailure(serverLevel, tool, oreInputs.first());
+        if (toolFailure != null) {
             progressTicks = 0;
-            setState(tool.isEmpty() ? OperatingState.NO_TOOL : OperatingState.INVALID_TOOL);
+            setState(toolFailure);
             return;
         }
         progressTicks++;
@@ -199,12 +200,19 @@ public final class ArcaneProcessorCoreBlockEntity extends BlockEntity implements
     }
 
     private boolean isUsableTool(ServerLevel level, ItemStack tool, ItemStack ore) {
-        if (tool.isEmpty() || !(ore.getItem() instanceof BlockItem blockItem)) return false;
+        return toolFailure(level, tool, ore) == null;
+    }
+
+    @Nullable
+    private OperatingState toolFailure(ServerLevel level, ItemStack tool, ItemStack ore) {
+        if (tool.isEmpty()) return OperatingState.NO_TOOL;
+        if (!(ore.getItem() instanceof BlockItem blockItem)) return OperatingState.INVALID_TOOL;
         Holder<Enchantment> silk = level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT)
                 .getOrThrow(Enchantments.SILK_TOUCH);
-        if (EnchantmentHelper.getItemEnchantmentLevel(silk, tool) > 0) return false;
+        if (EnchantmentHelper.getItemEnchantmentLevel(silk, tool) > 0) return OperatingState.SILK_TOUCH;
         BlockState state = blockItem.getBlock().defaultBlockState();
-        return !state.requiresCorrectToolForDrops() || tool.isCorrectToolForDrops(state);
+        return !state.requiresCorrectToolForDrops() || tool.isCorrectToolForDrops(state)
+                ? null : OperatingState.INSUFFICIENT_TOOL;
     }
 
     private int cycleTicks(ServerLevel level, ItemStack tool) {
@@ -457,6 +465,8 @@ public final class ArcaneProcessorCoreBlockEntity extends BlockEntity implements
         NO_ORE("message.ars_arcane_matrix.arcane_processor.no_ore"),
         NO_TOOL("message.ars_arcane_matrix.arcane_processor.no_tool"),
         INVALID_TOOL("message.ars_arcane_matrix.arcane_processor.invalid_tool"),
+        SILK_TOUCH("message.ars_arcane_matrix.arcane_processor.silk_touch"),
+        INSUFFICIENT_TOOL("message.ars_arcane_matrix.arcane_processor.insufficient_tool"),
         NORMAL_RUNNING("message.ars_arcane_matrix.arcane_processor.normal"),
         MAGIC_RUNNING("message.ars_arcane_matrix.arcane_processor.magic");
         private final String key; OperatingState(String key) { this.key = key; }

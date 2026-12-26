@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Added defensive null checks for order planning, remote lectern access, and terminal/provider rendering.
+- Split Processor tool warnings for Silk Touch and incorrect tool type or mining tier.
+- Removed enchanted golden apple crafting and unbreakable refinement, including their configuration and recipe displays. Existing items are unaffected.
+- Removed the supplemental Etherium material tags and mining rule.
 - Improved Source jar capability and native relay connection compatibility.
 - Added wand-bound active output to Integrated Source Relays for external Source receivers, including Source-to-AE power conversion.
 - Retired the pocket watch feature, retaining its legacy item ID for save compatibility.

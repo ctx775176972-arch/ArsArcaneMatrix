@@ -513,7 +513,7 @@ public class WixieOrderTerminalBlockEntity extends BlockEntity implements MenuPr
                 }
             }
             List<ItemStack> selected = selectIngredients(
-                    recipe, available, match.fuzzy(), availablePatterns);
+                    recipe, available, match.fuzzy(), availablePatterns, currentLevel.registryAccess());
             if (RecipeAutomationSupport.isAvaritiaCompressor(recipe)
                     && selected.size() == 1 && !selected.getFirst().isEmpty()) {
                 int baseInput = RecipeAutomationSupport.avaritiaCompressorInputCount(recipe);
@@ -1002,9 +1002,11 @@ public class WixieOrderTerminalBlockEntity extends BlockEntity implements MenuPr
             List<IItemHandler> storage,
             List<WixiePatternProviderBlockEntity> providers
     ) {
-        ItemStack output = RecipeAutomationSupport.result(recipe, level.registryAccess());
+        Level currentLevel = level;
+        if (currentLevel == null) return true;
+        ItemStack output = RecipeAutomationSupport.result(recipe, currentLevel.registryAccess());
         SeedReplication replication = seedReplication(recipe, output);
-        for (Ingredient ingredient : RecipeAutomationSupport.ingredients(recipe, level.registryAccess())) {
+        for (Ingredient ingredient : RecipeAutomationSupport.ingredients(recipe, currentLevel.registryAccess())) {
             if (replication != null && ingredient.test(output)) continue;
             ItemStack[] candidates = ingredient.getItems();
             if (candidates.length == 0) continue;
@@ -1032,10 +1034,11 @@ public class WixieOrderTerminalBlockEntity extends BlockEntity implements MenuPr
      * considered order output.
      */
     private SeedReplication seedReplication(Recipe<?> recipe, ItemStack output) {
-        if (!(recipe instanceof CraftingRecipe) || output.isEmpty()) return null;
+        Level currentLevel = level;
+        if (currentLevel == null || !(recipe instanceof CraftingRecipe) || output.isEmpty()) return null;
         int seedCount = 0;
         for (Ingredient ingredient : RecipeAutomationSupport.ingredients(
-                recipe, level.registryAccess())) {
+                recipe, currentLevel.registryAccess())) {
             if (ingredient.test(output)) seedCount++;
         }
         int netOutput = output.getCount() - seedCount;
@@ -1074,6 +1077,8 @@ public class WixieOrderTerminalBlockEntity extends BlockEntity implements MenuPr
             List<IItemHandler> storage,
             Map<ResourceLocation, List<WixiePatternProviderBlockEntity>> patterns
     ) {
+        Level currentLevel = level;
+        if (currentLevel == null) return false;
         Map<Item, Integer> counts = snapshotCounts(storage);
         if (recipe instanceof com.hollingsworth.arsnouveau.common.crafting.recipes.ImbuementRecipe imbuement) {
             addReusableImbuementCatalysts(counts, imbuement, providersForPatterns(patterns));
@@ -1084,7 +1089,7 @@ public class WixieOrderTerminalBlockEntity extends BlockEntity implements MenuPr
                 counts.merge(virtual.getItem(), virtual.getCount(), Integer::sum);
             }
         }
-        List<ItemStack> selected = selectIngredients(recipe, counts, fuzzy, patterns);
+        List<ItemStack> selected = selectIngredients(recipe, counts, fuzzy, patterns, currentLevel.registryAccess());
         Map<Item, Integer> required = new HashMap<>();
         for (int index = 0; index < selected.size(); index++) {
             ItemStack stack = selected.get(index);
@@ -1109,8 +1114,10 @@ public class WixieOrderTerminalBlockEntity extends BlockEntity implements MenuPr
             List<WixiePatternProviderBlockEntity> providers,
             Map<ResourceLocation, List<WixiePatternProviderBlockEntity>> patterns
     ) {
+        Level currentLevel = level;
+        if (currentLevel == null) return false;
         AdvancedStorageLecternBlockEntity lectern = fluidLectern();
-        List<Ingredient> ingredients = RecipeAutomationSupport.ingredients(recipe, level.registryAccess());
+        List<Ingredient> ingredients = RecipeAutomationSupport.ingredients(recipe, currentLevel.registryAccess());
         for (int index = 0; index < ingredients.size(); index++) {
             Ingredient ingredient = ingredients.get(index);
             if (ingredient.isEmpty()) continue;
@@ -1217,15 +1224,16 @@ public class WixieOrderTerminalBlockEntity extends BlockEntity implements MenuPr
             Recipe<?> recipe,
             Map<Item, Integer> counts,
             boolean fuzzy,
-            Map<ResourceLocation, List<WixiePatternProviderBlockEntity>> availablePatterns
+            Map<ResourceLocation, List<WixiePatternProviderBlockEntity>> availablePatterns,
+            net.minecraft.core.HolderLookup.Provider registries
     ) {
         List<ItemStack> selected = new ArrayList<>();
-        for (Ingredient ingredient : RecipeAutomationSupport.ingredients(recipe, level.registryAccess())) {
+        for (Ingredient ingredient : RecipeAutomationSupport.ingredients(recipe, registries)) {
             if (ingredient.isEmpty()) {
                 selected.add(ItemStack.EMPTY);
                 continue;
             }
-            ItemStack choice = ItemStack.EMPTY;
+            ItemStack choice;
             if (!fuzzy && ingredient.getItems().length > 0) {
                 // Strict Recipe prefers the material displayed by the recipe, but
                 // a tag ingredient still permits different valid materials in its

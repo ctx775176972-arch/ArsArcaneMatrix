@@ -117,6 +117,7 @@ public final class WixiePatternProviderScreen extends AbstractContainerScreen<Wi
     }
 
     private void drawWorkstationBadges(GuiGraphics graphics) {
+        if (minecraft == null) return;
         int first = menu.getPage() * WixiePatternProviderMenu.PAGE_SIZE;
         int last = Math.min(menu.getGuideSlots(), first + WixiePatternProviderMenu.PAGE_SIZE);
         for (int index = first; index < last; index++) {
