@@ -28,7 +28,6 @@ public final class ModCreativeTabs {
                         output.accept(ModItems.ARCANE_AMPLIFIER.get());
                         output.accept(ModItems.ARCANE_STRUCTURAL_FRAME.get());
                         output.accept(ModItems.MATRIX_CONSTRUCTION_WAND.get());
-                        output.accept(ModItems.ENCHANTERS_POCKET_WATCH.get());
                         output.accept(ModItems.DEVICE_TIER_DEBUG_TOOL.get());
                         output.accept(ModItems.ENCHANTED_MACHINE_UPGRADE_COMPONENT.get());
                         output.accept(ModItems.CASTING_MACHINE_UPGRADE_COMPONENT.get());

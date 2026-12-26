@@ -562,6 +562,7 @@ public final class WixieOrderTerminalScreen extends AbstractContainerScreen<Wixi
 
     @Override
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+        if (minecraft == null) return;
         renderBackground(graphics, mouseX, mouseY, partialTick);
         if (detailPage != DetailPage.NONE) {
             super.render(graphics, mouseX, mouseY, partialTick);
@@ -801,6 +802,7 @@ public final class WixieOrderTerminalScreen extends AbstractContainerScreen<Wixi
     }
 
     private void renderGuideChainPage(GuiGraphics graphics, int mouseX, int mouseY) {
+        if (minecraft == null) return;
         redrawDetailPanel(graphics);
         graphics.drawString(font, Component.translatable(
                 "screen.ars_arcane_matrix.order_terminal.guide_chain.title"),

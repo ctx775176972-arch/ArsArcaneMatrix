@@ -17,7 +17,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.*;
-import net.minecraft.world.item.component.Unbreakable;
 import java.util.*;
 
 /** Mirrors every non-vanilla JEI production category without requiring JEI/JEMI. */
@@ -156,21 +155,5 @@ final class MatrixEmiDisplays {
             add(registry, upgrade, holder.id(), inputs, List.of(), List.of(recipe.result()),
                     List.of(Component.translatable("ars_nouveau.source", recipe.sourceCost())));
         }
-        var unbreakable = category(registry, "unbreakable_refinement", new ItemStack(ModItems.SOURCEBOUND_COPPER_ALLOY.get()));
-        registry.addWorkstation(unbreakable, EmiStack.of(BlockRegistry.ENCHANTING_APP_BLOCK.get()));
-        level.getRecipeManager().byKey(id("unbreakable_item")).ifPresent(holder -> {
-            if (!(holder.value() instanceof dev.arsmatrix.recipe.UnbreakableApparatusRecipe recipe)) return;
-            // Keep each equipment variant paired with its own before/after stack.
-            int index = 0;
-            for (ItemStack input : recipe.reagent().getItems()) {
-                ItemStack output = input.copy();
-                output.set(DataComponents.UNBREAKABLE, new Unbreakable(true));
-                List<EmiIngredient> inputs = new ArrayList<>();
-                inputs.add(EmiStack.of(input));
-                recipe.pedestalItems().forEach(i -> inputs.add(EmiIngredient.of(i)));
-                add(registry, unbreakable, id("unbreakable_item/" + index++), inputs, List.of(),
-                        List.of(output), List.of(Component.translatable("ars_nouveau.source", recipe.sourceCost())));
-            }
-        });
     }
 }

@@ -1237,6 +1237,7 @@ public final class WixieOrderTerminalMenu extends AbstractContainerMenu {
     @Override
     public ItemStack quickMoveStack(Player player, int index) {
         if (index < 0 || index >= slots.size()) return ItemStack.EMPTY;
+        Level terminalLevel = targetLevel(player);
         Slot slot = slots.get(index);
         if (!slot.hasItem()) return ItemStack.EMPTY;
         ItemStack source = slot.getItem();
@@ -1250,7 +1251,7 @@ public final class WixieOrderTerminalMenu extends AbstractContainerMenu {
             if (player.level().isClientSide) {
                 mergeStoredPreview(copy, copy.getCount());
                 source.setCount(0);
-            } else if (targetLevel(player) != null && targetLevel(player).getBlockEntity(terminalPos)
+            } else if (terminalLevel != null && terminalLevel.getBlockEntity(terminalPos)
                     instanceof AdvancedStorageLecternBlockEntity lectern) {
                 ItemStack remainder = lectern.insertStored(source);
                 int accepted = source.getCount() - remainder.getCount();
@@ -1291,8 +1292,9 @@ public final class WixieOrderTerminalMenu extends AbstractContainerMenu {
 
     private Level targetLevel(Player player) {
         if (player.level().dimension().equals(terminalDimension)) return player.level();
-        return player instanceof ServerPlayer serverPlayer
-                ? serverPlayer.getServer().getLevel(terminalDimension) : null;
+        if (!(player instanceof ServerPlayer serverPlayer)) return null;
+        var server = serverPlayer.getServer();
+        return server == null ? null : server.getLevel(terminalDimension);
     }
 
     public record StorageEntry(ItemStack stack, int count) {

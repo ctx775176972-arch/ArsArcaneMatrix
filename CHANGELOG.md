@@ -2,12 +2,17 @@
 
 ## Unreleased
 
-- No unreleased changes.
+- Added defensive null checks for order planning, remote lectern access, and terminal/provider rendering.
+- Split Processor tool warnings for Silk Touch and incorrect tool type or mining tier.
+- Removed enchanted golden apple crafting and unbreakable refinement, including their configuration and recipe displays. Existing items are unaffected.
+- Improved Source jar capability and native relay connection compatibility.
+- Added wand-bound active output to Integrated Source Relays for external Source receivers, including Source-to-AE power conversion.
+- Retired the pocket watch feature, retaining its legacy item ID for save compatibility.
 
 ## 0.5.8 - 2026-11-09
 
 - Added native EMI displays for Matrix recipes, including Source Stone Generation, Arcane Mining, and Alakarkinos Expeditions.
-- Abbreviated large EMI slot counts while preserving the exact amounts in tooltips.
+- Replaced some fixed recipe ingredients with common (`c:`) item tags, allowing equivalent materials from other mods.
 
 ## 0.5.7 - 2026-11-04
 

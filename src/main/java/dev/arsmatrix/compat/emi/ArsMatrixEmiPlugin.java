@@ -24,6 +24,8 @@ import java.util.List;
 public final class ArsMatrixEmiPlugin implements EmiPlugin {
     @Override
     public void register(EmiRegistry registry) {
+        registry.removeEmiStacks(dev.emi.emi.api.stack.EmiStack.of(
+                dev.arsmatrix.registry.ModItems.ENCHANTERS_POCKET_WATCH.get()));
         MatrixEmiDisplays.register(registry);
         registry.addStackProvider(dev.arsmatrix.client.WixieOrderTerminalScreen.class,
                 (screen, x, y) -> screen.getVirtualIngredientUnderMouse(x, y)

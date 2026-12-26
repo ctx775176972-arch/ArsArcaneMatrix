@@ -51,6 +51,13 @@ public final class ArsMatrixJeiPlugin implements IModPlugin {
     }
 
     @Override
+    public void onRuntimeAvailable(mezz.jei.api.runtime.IJeiRuntime runtime) {
+        runtime.getIngredientManager().removeIngredientsAtRuntime(
+                mezz.jei.api.constants.VanillaTypes.ITEM_STACK,
+                List.of(ModItems.ENCHANTERS_POCKET_WATCH.get().getDefaultInstance()));
+    }
+
+    @Override
     public void registerCategories(IRecipeCategoryRegistration registration) {
         registration.addRecipeCategories(new ArcaneMineJeiCategory(
                 registration.getJeiHelpers().getGuiHelper()
@@ -70,8 +77,6 @@ public final class ArsMatrixJeiPlugin implements IModPlugin {
         registration.addRecipeCategories(new ArcaneMachineUpgradeJeiCategory(
                 registration.getJeiHelpers().getGuiHelper()));
         registration.addRecipeCategories(new ArcaneReactionJeiCategory(
-                registration.getJeiHelpers().getGuiHelper()));
-        registration.addRecipeCategories(new UnbreakableRefinementJeiCategory(
                 registration.getJeiHelpers().getGuiHelper()));
     }
 
@@ -100,18 +105,6 @@ public final class ArsMatrixJeiPlugin implements IModPlugin {
         registration.addRecipes(AlakarkinosExpeditionJeiCategory.TYPE,
                 AlakarkinosExpeditionManager.allRules());
         registration.addRecipes(ArcaneReactionJeiCategory.TYPE, ArcaneReactionManager.allRecipes());
-        List<net.minecraft.world.item.crafting.RecipeHolder<dev.arsmatrix.recipe.UnbreakableApparatusRecipe>>
-                unbreakableRecipes = List.of();
-        if (Minecraft.getInstance().level != null) {
-            var holder = Minecraft.getInstance().level.getRecipeManager().byKey(
-                    ResourceLocation.fromNamespaceAndPath(ArsArcaneMatrix.MOD_ID, "unbreakable_item"));
-            if (holder.isPresent()
-                    && holder.get().value() instanceof dev.arsmatrix.recipe.UnbreakableApparatusRecipe recipe) {
-                unbreakableRecipes = List.of(new net.minecraft.world.item.crafting.RecipeHolder<>(
-                        holder.get().id(), recipe));
-            }
-        }
-        registration.addRecipes(UnbreakableRefinementJeiCategory.TYPE, unbreakableRecipes);
         registration.addIngredientInfo(
                 ModItems.ENCHANTED_CRYSTAL.get(),
                 Component.translatable("jei.ars_arcane_matrix.enchanted_crystal.source"),
@@ -132,8 +125,6 @@ public final class ArsMatrixJeiPlugin implements IModPlugin {
     public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
         registration.addRecipeCatalyst(BlockRegistry.ENCHANTING_APP_BLOCK.get(),
                 ArcaneMachineUpgradeJeiCategory.TYPE);
-        registration.addRecipeCatalyst(BlockRegistry.ENCHANTING_APP_BLOCK.get(),
-                UnbreakableRefinementJeiCategory.TYPE);
         registration.addRecipeCatalyst(ModItems.CRAFTING_GUIDE.get(), RecipeTypes.CRAFTING);
         registration.addRecipeCatalyst(ModItems.CRAFTING_GUIDE.get(), RecipeTypes.STONECUTTING);
         registration.addRecipeCatalyst(ModItems.CRAFTING_GUIDE.get(), ArcaneReactionJeiCategory.TYPE);

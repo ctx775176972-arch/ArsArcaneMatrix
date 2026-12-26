@@ -18,6 +18,11 @@ public final class SourceNetworkLinking {
     private SourceNetworkLinking() {}
 
     public static IWandable.Result connect(BlockEntity endpoint, GlobalPos target, Player player) {
+        return connect(endpoint, target, null, player);
+    }
+
+    public static IWandable.Result connect(BlockEntity endpoint, GlobalPos target,
+                                          net.minecraft.core.Direction face, Player player) {
         if (!(player instanceof ServerPlayer serverPlayer)
                 || endpoint.getLevel() == null || target == null) {
             return IWandable.Result.FAIL;
@@ -36,8 +41,21 @@ public final class SourceNetworkLinking {
                     "message.ars_arcane_matrix.source_network.target_unloaded"), true);
             return IWandable.Result.FAIL;
         }
-        EndpointKind targetKind = kindOf(targetLevel.getBlockEntity(target.pos()));
+        BlockEntity targetEntity = targetLevel.getBlockEntity(target.pos());
+        if (endpointKind == EndpointKind.JAR
+                && targetEntity instanceof com.hollingsworth.arsnouveau.common.block.tile.RelayTile) {
+            // The native relay receives its own first/last wand callback and owns
+            // the directional source link. Do not reject or reinterpret that link
+            // as a Matrix network connection. This applies to both jar types.
+            // Native relay connections remain local to a single dimension.
+            return endpointLevel.dimension().equals(target.dimension())
+                    ? IWandable.Result.NONE : IWandable.Result.FAIL;
+        }
+        EndpointKind targetKind = kindOf(targetEntity);
         if (targetKind == null) {
+            if (endpoint instanceof IntegratedSourceRelayBlockEntity relay) {
+                return relay.bindOutput(target, face, player);
+            }
             player.displayClientMessage(Component.translatable(
                     "message.ars_arcane_matrix.source_network.invalid_pair"), true);
             return IWandable.Result.FAIL;
@@ -96,6 +114,7 @@ public final class SourceNetworkLinking {
         SourceNetworkSavedData data = SourceNetworkSavedData.get(endpointLevel.getServer());
         if (kind == EndpointKind.GATEWAY) data.unlinkGateway(pos);
         else data.unlinkNode(pos);
+        if (endpoint instanceof IntegratedSourceRelayBlockEntity relay) relay.clearOutput();
     }
 
     public static boolean isSourceEndpoint(GlobalPos target, Player player) {

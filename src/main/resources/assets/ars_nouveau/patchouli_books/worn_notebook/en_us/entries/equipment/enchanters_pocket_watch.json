@@ -1,9 +1,0 @@
-{
-  "category":"ars_nouveau:equipment",
-  "icon":"ars_arcane_matrix:enchanters_pocket_watch",
-  "name":"item.ars_arcane_matrix.enchanters_pocket_watch",
-  "pages":[
-    {"type":"patchouli:text","text":"documentation.ars_arcane_matrix.enchanters_pocket_watch.summary"},
-    {"type":"patchouli:text","text":"documentation.ars_arcane_matrix.enchanters_pocket_watch.operation"}
-  ]
-}

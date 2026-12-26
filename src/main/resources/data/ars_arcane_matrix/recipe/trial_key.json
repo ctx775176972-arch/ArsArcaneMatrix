@@ -4,7 +4,7 @@
   "pedestalItems": [
     { "item": "minecraft:breeze_rod" },
     { "item": "minecraft:breeze_rod" },
-    { "item": "minecraft:diamond_block" },
+    { "tag": "c:storage_blocks/diamond" },
     { "item": "ars_arcane_matrix:casting_crystal" },
     { "item": "ars_arcane_matrix:enriched_mineral_crystal" },
     { "item": "ars_nouveau:source_gem_block" },

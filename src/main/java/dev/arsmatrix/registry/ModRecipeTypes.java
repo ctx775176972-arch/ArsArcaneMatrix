@@ -3,7 +3,6 @@ package dev.arsmatrix.registry;
 import com.hollingsworth.arsnouveau.api.ArsNouveauAPI;
 import dev.arsmatrix.ArsArcaneMatrix;
 import dev.arsmatrix.recipe.ArcaneMachineUpgradeRecipe;
-import dev.arsmatrix.recipe.UnbreakableApparatusRecipe;
 import dev.arsmatrix.recipe.CowMobJarIngredient;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.crafting.RecipeSerializer;
@@ -31,17 +30,12 @@ public final class ModRecipeTypes {
                     ArsArcaneMatrix.MOD_ID);
 
     static {
-        CONDITIONS.register("unbreakable_enabled", () -> dev.arsmatrix.recipe.UnbreakableEnabledCondition.CODEC);
         CONDITIONS.register("optional_recipe", () -> dev.arsmatrix.recipe.OptionalRecipeCondition.CODEC);
     }
 
     public static final DeferredHolder<RecipeSerializer<?>, ArcaneMachineUpgradeRecipe.Serializer>
             ARCANE_MACHINE_UPGRADE_SERIALIZER = SERIALIZERS.register(
                     "arcane_machine_upgrade", ArcaneMachineUpgradeRecipe.Serializer::new);
-
-    public static final DeferredHolder<RecipeSerializer<?>, UnbreakableApparatusRecipe.Serializer>
-            UNBREAKABLE_APPARATUS_SERIALIZER = SERIALIZERS.register(
-                    "unbreakable_apparatus", UnbreakableApparatusRecipe.Serializer::new);
 
     public static final DeferredHolder<RecipeType<?>, RecipeType<ArcaneMachineUpgradeRecipe>>
             ARCANE_MACHINE_UPGRADE_TYPE = TYPES.register(
@@ -65,8 +59,6 @@ public final class ModRecipeTypes {
     }
 
     private static void commonSetup(FMLCommonSetupEvent event) {
-        event.enqueueWork(() -> com.hollingsworth.arsnouveau.api.registry.SpellCasterRegistry.register(
-                ModItems.ENCHANTERS_POCKET_WATCH.get(), ModItems.ENCHANTERS_POCKET_WATCH.get()));
         event.enqueueWork(() -> ArsNouveauAPI.getInstance().getEnchantingRecipeTypes()
                 .add(ARCANE_MACHINE_UPGRADE_TYPE.get()));
     }

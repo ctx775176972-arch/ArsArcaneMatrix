@@ -2,7 +2,7 @@
   "type": "ars_nouveau:enchanting_apparatus",
   "keepNbtOfReagent": false,
   "pedestalItems": [
-    { "item": "minecraft:diamond_block" },
+    { "tag": "c:storage_blocks/diamond" },
     { "item": "ars_nouveau:manipulation_essence" },
     { "item": "ars_arcane_matrix:casting_crystal" },
     { "item": "ars_arcane_matrix:sourcebound_copper_alloy" },
